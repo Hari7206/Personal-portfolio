@@ -55,22 +55,22 @@ const Footer = () => {
                     onMouseEnter={() => letsTalkRef.current?.swap()}
                     onMouseLeave={() => letsTalkRef.current?.unswap()}
                 >
-                    {/* Small heading */}
+
                     <span className="absolute -top-6 md:-top-8 left-0 text-sm md:text-base font-medium tracking-widest text-black uppercase">
                         Have a project in mind?
                     </span>
 
-                    {/* Ghost text */}
+
                     <h2 className="text-[28vw] md:text-[15vw] font-black leading-[0.85] tracking-tight text-neutral-200 select-none whitespace-nowrap">
                        {letsTalkRef.current?.text || "LET'S TALK"}
                     </h2>
                 </div>
             </div>
 
-            {/* ─── Pills + credit ─────────────────────────────── */}
+
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16 md:mb-20">
 
-                {/* Social + resume pills */}
+
                 <div className="flex flex-wrap gap-3">
                     <a
                         href="https://github.com/Hari7206"
@@ -105,7 +105,7 @@ const Footer = () => {
                     </a>
                 </div>
 
-                {/* Credit */}
+
                 <div 
                     className="text-sm text-neutral-500 md:text-right cursor-pointer"
                     onMouseEnter={() => builtByRef.current?.swap()}

@@ -6,23 +6,23 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* ════════════════════════════════════════════════════════════════
-   WORLD CONSTANTS  (all game coordinates live in a 480×270 viewBox)
-   ════════════════════════════════════════════════════════════════ */
+
+
+
 const W = 480
 const GROUND = 214
 const CHAR_H = 42
-const CHAR_Y = GROUND - CHAR_H // standing position
-const JUMP_Y = CHAR_Y - 26 // apex: head meets the underside of a block
+const CHAR_Y = GROUND - CHAR_H
+const JUMP_Y = CHAR_Y - 26
 const BLOCK_TOP = 116
 const BLOCK_SIZE = 33
-const BX = [150, 290] // question-block x positions
-const SPEED = 106 // running speed (units / second)
+const BX = [150, 290]
+const SPEED = 106
 const PORTAL_X = 440
 
-/* ════════════════════════════════════════════════════════════════
-   PIXEL ART  — drawn from string grids, rendered as one <path> per colour
-   ════════════════════════════════════════════════════════════════ */
+
+
+
 function toPaths(rows, palette, px) {
     const byColor = {}
     rows.forEach((row, y) => {
@@ -40,7 +40,7 @@ function rng(seed) {
     return () => (s = (s * 16807) % 2147483647) / 2147483647
 }
 
-/* ── Hero: an original hooded dev with a gamer headset ── */
+
 const CHAR_PAL = { H: "#4d7c0f", B: "#A3E635", S: "#fcd9b6", E: "#0a0a0a", P: "#475569", D: "#f5f5f5", V: "#d9f99d" }
 const TOP = [
     "..HHHHHH..",
@@ -72,7 +72,7 @@ const FRAMES = {
 }
 const FRAME_PATHS = Object.fromEntries(Object.entries(FRAMES).map(([k, rows]) => [k, toPaths(rows, CHAR_PAL, 3)]))
 
-/* ── Question block ── */
+
 const BLOCK_ROWS = [
     "eeeeeeeeeee",
     "edaaaaaaade",
@@ -89,7 +89,7 @@ const BLOCK_ROWS = [
 const BLOCK_LIVE = toPaths(BLOCK_ROWS, { e: "#4d7c0f", a: "#A3E635", d: "#3f6212", k: "#1a2e05" }, 3)
 const BLOCK_USED = toPaths(BLOCK_ROWS.map((r) => r.replace(/k/g, "a")), { e: "#27272a", a: "#3f3f46", d: "#52525b" }, 3)
 
-/* ── Coin ── */
+
 const COIN = toPaths([".aaa.", "abbba", "abbba", "abbba", "abbba", "abbba", ".aaa."], { a: "#FACC15", b: "#FDE68A" }, 2)
 const COINS = [
     [70, 150],
@@ -99,7 +99,7 @@ const COINS = [
     [384, 146],
 ]
 
-/* ── Skill power-ups (11×11 icons, each its own silhouette, glow and particle effect) ── */
+
 const SKILLS = [
     {
         id: "js", name: "JavaScript", desc: "Core Programming", color: "#FACC15", fx: "burst",
@@ -132,7 +132,7 @@ const SKILLS = [
 ]
 const ICON_PATHS = SKILLS.map((s) => toPaths(s.rows, { a: s.color, w: "#ffffff", k: "#0a0a0a" }, 2))
 
-/* ── Parallax layers (periodic, so a linear drift loops seamlessly) ── */
+
 const FAR_P = 120
 const MID_P = 240
 const STARS_D = (() => {
@@ -170,7 +170,7 @@ const BRICK_D = (() => {
     return d
 })()
 
-/* ── Particle recipes: each skill gets its own signature ── */
+
 const rnd = gsap.utils.random
 const ringFx = (n, r0, r1, d) => (x, y) =>
     Array.from({ length: n }, (_, i) => {
@@ -193,12 +193,12 @@ const FX = {
     dust: (x, y) => Array.from({ length: 5 }, (_, i) => ({ x: x + (i - 2) * 4, y, dx: (i - 2) * 7, dy: -rnd(3, 9), d: 0.35 })),
 }
 
-/* ════════════════════════════════════════════════════════════════
-   COMPONENT
-   ════════════════════════════════════════════════════════════════ */
+
+
+
 export default function DeveloperGame({ className = "" }) {
     const rootRef = useRef(null)
-    const cursor = useRef(0) // sequential skill counter → deterministic, bug-free rotation
+    const cursor = useRef(0)
 
     useEffect(() => {
         const root = rootRef.current
@@ -235,7 +235,7 @@ export default function DeveloperGame({ className = "" }) {
         const layers = { far: q('[data-layer="far"]'), mid: q('[data-layer="mid"]') }
         const pars = { far: q('[data-par="far"]'), mid: q('[data-par="mid"]') }
 
-        // Reset DOM state (also makes React StrictMode's double-mount safe)
+
         Object.values(frames).forEach((f) => (f.style.display = "none"))
         frames.idle.style.display = "block"
         let curFrame = "idle"
@@ -245,7 +245,7 @@ export default function DeveloperGame({ className = "" }) {
         let toastTl = null
 
         ctx = gsap.context(() => {
-            /* ── small helpers ── */
+
             const setFrame = (name) => {
                 if (name === curFrame) return
                 frames[curFrame].style.display = "none"
@@ -304,7 +304,7 @@ export default function DeveloperGame({ className = "" }) {
                     .to(toast, { opacity: 0, y: -14, duration: 0.35, ease: "power1.in" }, "+=1")
             }
 
-            /* ── game events (always invoked from timeline callbacks via at()) ── */
+
             const hit = (slot) => {
                 const b = blocks[slot]
                 gsap.timeline().to(b.root, { y: -9, duration: 0.07, ease: "power2.out" }).to(b.root, { y: 0, duration: 0.22, ease: "bounce.out" })
@@ -313,7 +313,7 @@ export default function DeveloperGame({ className = "" }) {
                 const idx = nextSkill()
                 slotSkill[slot] = idx
                 showSkill(slot, idx)
-                gsap.set(pus[slot].root, { x: BX[slot] + BLOCK_SIZE / 2, y: 136, scale: 0.6, opacity: 1 }) // <-- add this line
+                gsap.set(pus[slot].root, { x: BX[slot] + BLOCK_SIZE / 2, y: 136, scale: 0.6, opacity: 1 })
                 emit(SKILLS[idx].fx, BX[slot] + BLOCK_SIZE / 2, BLOCK_TOP - 4, SKILLS[idx].color)
             }
             const collect = (slot) => {
@@ -345,7 +345,7 @@ export default function DeveloperGame({ className = "" }) {
                 setStatus("RUN ▸ COLLECT SKILLS")
             }
 
-            /* ── initial / static states ── */
+
             gsap.set(char, { x: -40, y: CHAR_Y, transformOrigin: "50% 100%" })
             gsap.set(pars.far, { x: 0 })
             gsap.set(coins, { transformOrigin: "50% 50%" })
@@ -361,7 +361,7 @@ export default function DeveloperGame({ className = "" }) {
             setCount()
 
             if (reduce) {
-                // Static composition: no timeline, no ScrollTrigger, nothing moving.
+
                 gsap.set(scene, { opacity: 1, y: 0 })
                 gsap.set(char, { x: 196, y: CHAR_Y })
                 gsap.set(blocks[0].live, { opacity: 0 })
@@ -378,13 +378,13 @@ export default function DeveloperGame({ className = "" }) {
 
             gsap.set(scene, { opacity: 0, y: 24 })
 
-            /* ════════════ MASTER TIMELINE — one loop = one level run ════════════ */
+
             const tl = gsap.timeline({ paused: true, repeat: -1 })
             const at = (time, fn) => tl.call(() => ctx.add(fn), null, time)
             const dur = (a, b) => (b - a) / SPEED
             const runProxy = { f: 0 }
 
-            // Running: x movement + frame flipping share one tween window
+
             const run = (t0, x0, x1) => {
                 const d = dur(x0, x1)
                 tl.fromTo(char, { x: x0 }, { x: x1, duration: d, ease: "none", immediateRender: false }, t0)
@@ -397,7 +397,7 @@ export default function DeveloperGame({ className = "" }) {
                 return d
             }
 
-            // Power-up life: emerge → float → home in on the player → collect
+
             const powerUp = (slot, hitT) => {
                 const p = pus[slot]
                 const cx = BX[slot] + BLOCK_SIZE / 2
@@ -432,7 +432,7 @@ export default function DeveloperGame({ className = "" }) {
                 )
             }
 
-            // Jump → head hits block → block bumps → fall → land with dust & squash
+
             const jumpHit = (t0, slot) => {
                 const x0 = BX[slot] - 20
                 const bx = BX[slot]
@@ -456,16 +456,16 @@ export default function DeveloperGame({ className = "" }) {
                 setStatus("RUN ▸ COLLECT SKILLS")
             })
 
-            // PHASE 1 · entry — hero runs in from the left
+
             t += run(t, -40, BX[0] - 20)
-            // PHASE 2 · first block
+
             t += jumpHit(t, 0)
-            // PHASE 3 · progression — second block, different skill
+
             t += run(t, BX[0] + 14, BX[1] - 20)
             t += jumpHit(t, 1)
             t += run(t, BX[1] + 14, 410)
 
-            // PHASE 4 · portal → reset → loop
+
             const tp = t
             at(tp, () => setFrame("idle"))
             tl.fromTo(char, { x: 410, scale: 1, opacity: 1 }, { x: PORTAL_X - 15, scale: 0.2, opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, tp)
@@ -475,21 +475,21 @@ export default function DeveloperGame({ className = "" }) {
                 setStatus("LEVEL CLEAR ▸ LOADING NEXT RUN", "#A3E635")
             })
             at(tp + 0.5, rearm)
-            tl.to({}, { duration: 0.9 }, tp + 0.4) // quiet beat so the loop never snaps
+            tl.to({}, { duration: 0.9 }, tp + 0.4)
 
-            // Parallax tied to the same master timeline → seamless on every repeat
+
             const total = tl.duration()
             tl.fromTo(layers.far, { x: 0 }, { x: -FAR_P, duration: total, ease: "none", immediateRender: false }, 0)
             tl.fromTo(layers.mid, { x: 0 }, { x: -MID_P, duration: total, ease: "none", immediateRender: false }, 0)
 
-            /* ── ambient life (paused/played together with the master timeline) ── */
+
             const ambient = []
             coins.forEach((c, i) => ambient.push(gsap.to(c, { y: -3, duration: 0.7 + (i % 3) * 0.12, delay: i * 0.1, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true })))
             ambient.push(gsap.to(portal.glow, { opacity: 0.22, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }))
             ambient.push(gsap.to(bglows, { opacity: 0.34, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }))
             ambient.push(gsap.to(layers.far, { opacity: 0.55, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }))
 
-            /* ── ScrollTrigger: ONE instance — reveal + play/pause by visibility ── */
+
             let revealed = false
             const enter = () => {
                 if (!revealed) {
@@ -514,7 +514,7 @@ export default function DeveloperGame({ className = "" }) {
             })
             if (st.isActive) enter()
 
-            /* ── pointer interactions: parallax tilt + hover fx ── */
+
             const xFar = gsap.quickTo(pars.far, "x", { duration: 0.8, ease: "power3.out" })
             const xMid = gsap.quickTo(pars.mid, "x", { duration: 0.8, ease: "power3.out" })
             const onMove = (e) => {
@@ -558,7 +558,7 @@ export default function DeveloperGame({ className = "" }) {
             cleanups.forEach((fn) => fn())
             if (toastTl) toastTl.kill()
             gsap.killTweensOf(pool)
-            ctx.revert() // kills every tween/timeline AND the ScrollTrigger created inside
+            ctx.revert()
         }
     }, [])
 
@@ -568,7 +568,7 @@ export default function DeveloperGame({ className = "" }) {
                 data-scene
                 className="relative overflow-hidden border border-neutral-700/60 bg-[#060806] shadow-[0_0_60px_-24px_rgba(163,230,53,0.35)]"
             >
-                {/* HUD · top */}
+
                 <div className="flex items-center justify-between gap-2 border-b border-neutral-800 bg-black/40 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.18em] sm:text-[10px]">
                     <span className="flex shrink-0 items-center gap-1.5 text-[#A3E635]">
                         <span className="h-1.5 w-1.5 bg-[#A3E635] motion-safe:animate-pulse" />
@@ -579,7 +579,7 @@ export default function DeveloperGame({ className = "" }) {
                     </span>
                 </div>
 
-                {/* Stage */}
+
                 <div data-stage className="relative aspect-video w-full touch-pan-y select-none overflow-hidden bg-gradient-to-b from-[#0b1408] to-[#060806]">
                     <svg
                         viewBox={`0 0 ${W} 270`}
@@ -588,13 +588,13 @@ export default function DeveloperGame({ className = "" }) {
                         role="img"
                         aria-label="Animated pixel platformer: a developer character hits question blocks and collects skill power-ups"
                     >
-                        {/* far layer · stars */}
+
                         <g data-par="far">
                             <g data-layer="far">
                                 <path d={STARS_D} fill="#A3E635" fillOpacity="0.55" />
                             </g>
                         </g>
-                        {/* mid layer · skyline */}
+
                         <g data-par="mid">
                             <g data-layer="mid">
                                 <path d={SKY_D} fill="#0f1c0a" />
@@ -602,13 +602,13 @@ export default function DeveloperGame({ className = "" }) {
                             </g>
                         </g>
 
-                        {/* ground */}
+
                         <rect x="0" y={GROUND} width={W} height="56" fill="#0a0f08" />
                         <rect x="0" y={GROUND} width={W} height="3" fill="#A3E635" />
                         <rect x="0" y={GROUND + 3} width={W} height="3" fill="#4d7c0f" />
                         <path d={BRICK_D} fill="none" stroke="#1a2614" strokeWidth="1" />
 
-                        {/* coins */}
+
                         {COINS.map(([x, y], i) => (
                             <g key={i} transform={`translate(${x} ${y})`}>
                                 <g data-coin data-hover="coin" data-cx={x + 5} data-cy={y + 7}>
@@ -619,7 +619,7 @@ export default function DeveloperGame({ className = "" }) {
                             </g>
                         ))}
 
-                        {/* portal */}
+
                         <rect data-portal-glow x="408" y="136" width="64" height="80" fill="#A3E635" opacity="0.08" />
                         <g data-hover="portal">
                             <rect x="408" y="140" width="64" height="74" fill="transparent" />
@@ -632,7 +632,7 @@ export default function DeveloperGame({ className = "" }) {
                             <rect x="434" y="196" width="2" height="2" fill="#fff" opacity="0.5" />
                         </g>
 
-                        {/* power-ups (behind blocks so they emerge from inside) */}
+
                         {[0, 1].map((slot) => (
                             <g key={slot} data-pu={slot} style={{ opacity: 0 }}>
                                 <circle data-halo r="20" fill="#fff" opacity="0.12" />
@@ -647,7 +647,7 @@ export default function DeveloperGame({ className = "" }) {
                             </g>
                         ))}
 
-                        {/* question blocks */}
+
                         {BX.map((bx, i) => (
                             <g key={i} transform={`translate(${bx} ${BLOCK_TOP})`}>
                                 <g data-block={i}>
@@ -666,7 +666,7 @@ export default function DeveloperGame({ className = "" }) {
                             </g>
                         ))}
 
-                        {/* hero */}
+
                         <g data-char>
                             {Object.keys(FRAMES).map((name) => (
                                 <g key={name} data-frame={name} style={{ display: name === "idle" ? "block" : "none" }}>
@@ -677,14 +677,14 @@ export default function DeveloperGame({ className = "" }) {
                             ))}
                         </g>
 
-                        {/* particle pool + collect ring */}
+
                         {Array.from({ length: 28 }, (_, i) => (
                             <rect key={i} data-p x="-1.5" y="-1.5" width="3" height="3" fill="#A3E635" opacity="0" />
                         ))}
                         <circle data-flash r="12" fill="none" stroke="#A3E635" strokeWidth="2" opacity="0" />
                     </svg>
 
-                    {/* skill toast follows the player */}
+
                     <div data-toast-pos className="pointer-events-none absolute left-0 top-0 z-10">
                         <div className="-translate-x-1/2 -translate-y-full">
                             <div
@@ -697,12 +697,12 @@ export default function DeveloperGame({ className = "" }) {
                         </div>
                     </div>
 
-                    {/* CRT scanlines + vignette */}
+
                     <div className="pointer-events-none absolute inset-0 opacity-[0.1] mix-blend-overlay bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.6)_0,rgba(255,255,255,0.6)_1px,transparent_1px,transparent_3px)]" />
                     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55)_100%)]" />
                 </div>
 
-                {/* HUD · bottom */}
+
                 <div className="flex items-center justify-between gap-3 border-t border-neutral-800 bg-black/40 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.18em] sm:text-[10px]">
                     <span data-status className="min-w-0 truncate text-neutral-400" />
                     <div className="flex shrink-0 items-center gap-2">

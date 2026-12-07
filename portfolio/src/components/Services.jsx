@@ -70,7 +70,7 @@ const Services = () => {
             ref={containerRef}
             className="relative w-full bg-neutral-100 py-32 px-6 md:px-12"
         >
-            {/* ─── Heading with scrubbed reveal ──────────────── */}
+
             <div className="relative w-full mb-16 select-none">
                 <TextRevealScrub
                     scrollStart="top 95%"
@@ -98,10 +98,10 @@ const Services = () => {
                 </div>
             </div>
 
-            {/* ─── Two columns ─────────────────────────────────── */}
+
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-stretch">
 
-                {/* LEFT — service list (static text, no scrub) */}
+
                 <div className="md:col-span-6 relative">
                     <div
                         ref={barRef}
@@ -127,7 +127,7 @@ const Services = () => {
                     ))}
                 </div>
 
-                {/* RIGHT — filmstrip window */}
+
                 <div className="md:col-span-6 h-full">
                     <div
                         ref={windowRef}

@@ -29,6 +29,7 @@ const ProjectPage = ({ project, nextProject }) => {
     const nextImageRef = useRef(null)
     const cursorRef = useRef(null)
     const cursorMove = useRef({})
+    const tilt = useRef({})
     const leaving = useRef(false)
 
     const { navigateTo } = useViewTransition()
@@ -101,6 +102,13 @@ const ProjectPage = ({ project, nextProject }) => {
             x: gsap.quickTo(cursorRef.current, "x", { duration: 0.5, ease: "power3" }),
             y: gsap.quickTo(cursorRef.current, "y", { duration: 0.5, ease: "power3" }),
         }
+
+
+        gsap.set(nextBoxRef.current, { transformPerspective: 1000 })
+        tilt.current = {
+            x: gsap.quickTo(nextBoxRef.current, "rotationX", { duration: 0.6, ease: "power3" }),
+            y: gsap.quickTo(nextBoxRef.current, "rotationY", { duration: 0.6, ease: "power3" }),
+        }
     }, { scope: containerRef })
 
     const handleEnter = () => {
@@ -112,6 +120,8 @@ const ProjectPage = ({ project, nextProject }) => {
 
     const handleLeave = () => {
         if (leaving.current) return
+        tilt.current.x(0)
+        tilt.current.y(0)
         gsap.to(nextBoxRef.current, { clipPath: SHAPE, duration: 0.9, ease: "expo.out", overwrite: "auto" })
         gsap.to(nextImageRef.current, { scale: 1.25, duration: 1.2, ease: "expo.out", overwrite: "auto" })
         gsap.to(cursorRef.current, { scale: 0, duration: 0.3, ease: "power2.out", overwrite: "auto" })
@@ -121,11 +131,21 @@ const ProjectPage = ({ project, nextProject }) => {
         const rect = footerRef.current.getBoundingClientRect()
         cursorMove.current.x(e.clientX - rect.left)
         cursorMove.current.y(e.clientY - rect.top)
+
+
+        if (leaving.current) return
+        const box = nextBoxRef.current.getBoundingClientRect()
+        const nx = (e.clientX - box.left) / box.width - 0.5
+        const ny = (e.clientY - box.top) / box.height - 0.5
+        tilt.current.x(-ny * 16)
+        tilt.current.y(nx * 16)
     }
 
     const handleClick = () => {
         if (!nextProject || leaving.current) return
         leaving.current = true
+        tilt.current.x(0)
+        tilt.current.y(0)
 
         const words = gsap.utils.toArray('.nextWord', footerRef.current)
         const texts = gsap.utils.toArray('.footerText', footerRef.current)
@@ -228,7 +248,7 @@ const ProjectPage = ({ project, nextProject }) => {
                             style={{ background: FOLDER_BACK }}
                             className="absolute left-0 top-[1.5rem] bottom-0 w-full rounded-[0.8rem] rounded-tl-none" />
 
-                        {/* the cards */}
+
                         <div className="absolute inset-x-[1.2rem] top-[3rem]">
                             {project.tags.map((tag, i) => (
                                 <div

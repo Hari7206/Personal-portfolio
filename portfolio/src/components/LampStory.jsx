@@ -5,7 +5,7 @@ import gsap, { ScrollTrigger } from "@/libs/gsap"
 
 const ACCENT = "#A3E635"
 
-// Updated text to read like your personal work process
+
 const STAGES = [
     { title: "Idea", text: "Every project starts with a blank canvas: a problem to solve, a sketch on paper, or a requirement I need to bring to life." },
     { title: "Architecture", text: "Before writing code, I map out the database and the API. I ensure the foundation is strong enough to handle real traffic." },
@@ -194,12 +194,12 @@ const LampStory = () => {
             ref={rootRef}
             className="relative z-10 h-screen w-full overflow-hidden bg-[#0a0a0a] text-white px-8 md:px-16 py-10 flex flex-col md:flex-row items-center gap-6 md:gap-12"
         >
-            {/* Added the dark green radial glow to match the About section */}
+
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-[#15370D]/30 via-[#0a0a0a] to-[#0a0a0a] pointer-events-none -z-10" />
 
             <div className="relative z-10 w-full md:w-5/12 flex flex-col gap-5">
                 
-                {/* NEW MAIN HEADING */}
+
                 <div className="mb-4">
                     <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight">
                         HOW I <span className="text-[#A3E635]">WORK</span>

@@ -38,7 +38,7 @@ const InfiniteCarousel = ({ projects }) => {
     return (
         <section className="relative w-full pt-5 bg-neutral-100">
             <div className="relative w-full select-none h-[14vw] overflow-hidden">
-                {/* PORTFOLIO — scrubbed reveal */}
+
                 <TextRevealScrub
                     scrollStart="top 90%"
                     scrollEnd="top 40%"
@@ -50,7 +50,7 @@ const InfiniteCarousel = ({ projects }) => {
                     PORTFOLIO
                 </TextRevealScrub>
 
-                {/* SELECTED WORK — scrubbed reveal */}
+
                 <TextRevealScrub
                     scrollStart="top 90%"
                     scrollEnd="top 40%"

@@ -3,7 +3,7 @@ import useLenis from '../hooks/useLenis'
 
 function SmoothScroller({ children }) {
 
-    useLenis(); // Initialize Lenis for smooth scrolling
+    useLenis();
   return (
    <>{children}</>
   )

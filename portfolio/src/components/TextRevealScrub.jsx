@@ -54,7 +54,7 @@ const TextRevealScrub = forwardRef(
                 },
             })
 
-            // ─── Scrub: scroll down = play, scroll up = reverse ───
+
             ScrollTrigger.create({
                 trigger: wrapperRef.current,
                 start: scrollStart,

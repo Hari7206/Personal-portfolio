@@ -30,7 +30,7 @@ const About = () => {
                     <span className="text-xs md:text-sm tracking-widest text-neutral-500">02 / 05</span>
                 </div>
 
-                {/* Heading with selection border — UNCHANGED */}
+
                 <div className="relative w-full mb-12 md:mb-16 group">
                     <div className="absolute inset-0 border border-dashed border-neutral-700/60 pointer-events-none -m-4 md:-m-8 z-0" />
                     <div className="absolute -top-[21px] -left-[21px] md:-top-[37px] md:-left-[37px] w-2.5 h-2.5 bg-[#A3E635] z-10" />
@@ -51,10 +51,10 @@ const About = () => {
                     </div>
                 </div>
 
-                {/* Main content */}
+
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-14 items-center flex-1">
 
-                    {/* LEFT — introduction + identity */}
+
                     <div className="md:col-span-6 min-w-0 flex flex-col gap-6">
                         
 
@@ -83,7 +83,7 @@ const About = () => {
                         </dl>
                     </div>
 
-                    {/* RIGHT — interactive platformer */}
+
                     <div className="md:col-span-6 min-w-0 w-full max-w-[600px] md:ml-auto">
                         <DeveloperGame />
                     </div>

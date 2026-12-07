@@ -19,13 +19,13 @@ const HeroPortrait = ({
         () => {
             const colorLayer = colorLayerRef.current;
 
-            // 1. Start state: mask fully hides the color layer.
-            //    Gradient stops both on the left edge → nothing visible.
+
+
             gsap.set(colorLayer, {
                 "--mask-pos": "0%",
             });
 
-            // 2. Entrance: whole portrait rises from below.
+
             gsap.from(wrapperRef.current, {
                 y: 140,
                 scale: 0.7,
@@ -36,8 +36,8 @@ const HeroPortrait = ({
                 ease: "power3.out",
             });
 
-            // 3. Hover tween: sweep the gradient stop across the width.
-            //    Paused until mouseenter.
+
+
             wipeTweenRef.current = gsap.to(colorLayer, {
                 "--mask-pos": "130%",
                 duration,
@@ -45,7 +45,7 @@ const HeroPortrait = ({
                 paused: true,
             });
 
-            // 4. Cleanup
+
             return () => {
                 wipeTweenRef.current?.kill();
             };
@@ -60,7 +60,7 @@ const HeroPortrait = ({
             onMouseEnter={() => wipeTweenRef.current?.play()}
             onMouseLeave={() => wipeTweenRef.current?.reverse()}
         >
-            {/* Bottom layer — grayscale, always visible */}
+
             <img
                 src={src}
                 alt={alt}
@@ -68,7 +68,7 @@ const HeroPortrait = ({
                 draggable={false}
             />
 
-            {/* Top layer — same image in color, revealed by animated mask */}
+
             <img
                 ref={colorLayerRef}
                 src={src}

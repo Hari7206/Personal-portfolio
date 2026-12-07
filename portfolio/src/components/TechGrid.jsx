@@ -43,7 +43,7 @@ const techs = [
 const TechBox = ({ tech }) => {
     const boxRef = useRef(null)
 
-    // Hide on initial load
+
     useEffect(() => {
         gsap.set(boxRef.current, { opacity: 0, scale: 0.8 })
     }, [])
@@ -52,10 +52,10 @@ const TechBox = ({ tech }) => {
         gsap.to(boxRef.current, {
             opacity: 1,
             scale: 1,
-            borderColor: "#A3E635", // Bright lime green border
-            color: "#A3E635",       // Bright lime green icon
-            backgroundColor: "rgba(21, 55, 13, 0.4)", // Very dark green fill
-            boxShadow: "0 0 20px rgba(163, 230, 53, 0.15)", // Subtle green glow
+            borderColor: "#A3E635",
+            color: "#A3E635",
+            backgroundColor: "rgba(21, 55, 13, 0.4)",
+            boxShadow: "0 0 20px rgba(163, 230, 53, 0.15)",
             duration: 0.4,
             ease: "back.out(2)",
             overwrite: true,
@@ -77,7 +77,7 @@ const TechBox = ({ tech }) => {
             ref={boxRef}
             onMouseEnter={handleEnter}
             onMouseLeave={handleLeave}
-            // Default state: very dark border, dark background
+
             className="absolute flex items-center justify-center w-12 h-12 md:w-16 md:h-16 border border-neutral-800 bg-neutral-950/80 rounded-md cursor-pointer"
             style={{
                 top: tech.top,

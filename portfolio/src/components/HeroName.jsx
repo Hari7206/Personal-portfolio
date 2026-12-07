@@ -16,19 +16,19 @@ const HeroName = ({
 
     useGSAP(
         () => {
-            // 1. Chop the text into individual lines (each wrapped in a <span>)
+
             splitRef.current = new SplitText(wrapperRef.current, {
                 type: "lines",
             });
 
             const lines = splitRef.current.lines;
 
-            // 2. Hide the lines ABOVE the visible area (top → down reveal)
+
             gsap.set(lines, {
                 yPercent: -110,
             });
 
-            // 3. Animate them down into place
+
             gsap.to(lines, {
                 yPercent: 0,
                 duration,
@@ -40,7 +40,7 @@ const HeroName = ({
                 },
             });
 
-            // 4. Cleanup when component unmounts
+
             return () => {
                 splitRef.current?.revert();
             };
